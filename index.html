@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>כרטיס מנטור</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet" />
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  @font-face {
+  font-family: "FB Alefbet";
+  src: url("./fonts/ALEFBETN.TTF") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+  body {
+    font-family: "FB Alefbet";
+    background: #e8f5f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .card {
+    width: 420px;
+    height: 594px; /* A5 portrait ratio preview */
+    border-radius: 0;
+    overflow: hidden;
+    position: relative;
+    background-image: url("https://drive.google.com/thumbnail?id=1A2kJa44OC8wyQeiRqml0hlSkfR6Sw5JA&sz=w2000");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.03);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .card > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .orb,
+  .sparkle {
+    display: none;
+  }
+
+  /* Header white rounded box */
+  .top-banner {
+    width: calc(100% - 60px);
+    margin: 126px auto 0;
+    padding: 10px 22px;
+    text-align: center;
+    background: rgba(255,255,255,0.92);
+    border-radius: 30px;
+    color: #1a4e61;
+  }
+
+  .top-banner .grow-text {
+    font-family: "FB Alefbet";
+    font-size: 20.6px;
+    font-weight: 600;
+
+    font-style: normal;
+    color: rgb(26, 78, 97);
+    font-kerning: none;
+    text-decoration-line: none;
+    text-decoration-thickness: initial;
+    text-decoration-style: initial;
+    
+ 
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .top-banner .program-text {
+    font-family: "FB Alefbet";
+    font-size: 24.5px;
+    font-style: normal;
+    font-weight: 600;
+    color: #1a4e61;
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .top-banner .sub-text {
+    font-family: "FB Alefbet";
+    font-size: 13.6px;
+    font-weight: 600;
+   color: #1a4e61;
+    margin-top: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  /* 1080x1080 internal design layout scaled inside A5 */
+  .info-section {
+    margin: 12px 30px 0;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 12px;
+    height: 150px;
+  }
+
+  .info-text,
+  .info-image {
+    width: calc(50% - 30px);
+    min-width: calc(50% - 6px);
+    max-width: calc(50% - 6px);
+     flex: 0 0 calc(50% - 6px);
+    border-radius: 28px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.92);
+  }
+
+  .info-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .info-text {
+    padding: 34px 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #1a4e61;
+  }
+
+  .name {
+    font-family: "FB Alefbet";
+    font-size: 22px;
+    font-weight: 550;
+    color: #1a4e61;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+    line-height: 42px;
+  }
+
+  .role {
+    font-family: "FB Alefbet";
+    font-size: 13px;
+    font-weight: 550;
+    color: #1a4e61;
+  }
+  #field-role-line1,
+  #field-role-line2 {
+    display: inline-block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+  }
+
+ .logo-bar {
+  width: 150px;
+  height: 82px;
+  margin: 20px auto 0;
+
+  background-image: transparent; 
+  border-radius: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 0;
+}
+
+
+
+  .logo-bar img {
+    display: none;
+    background-image: transparent;
+  }
+
+  .logo-bar::before {
+    content: "";
+    width: 100%;
+    height: 100%;
+    background-image: transparent;
+ 
+   background-image: url("https://drive.google.com/thumbnail?id=183MroYAB3O2kuEsUxqmBY8NAIl58hNoc&sz=w1000");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <!-- Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Sparkles -->
+  <div class="sparkle sp1"></div>
+  <div class="sparkle sp2"></div>
+  <div class="sparkle sp3"></div>
+  <div class="sparkle sp4"></div>
+
+  <!-- Static top banner -->
+  <div class="top-banner">
+    <div class="grow-text">גאה להיות מנטור.ית</div>
+    <div class="program-text">תוכנית 8200 לעסקים קטנים</div>
+    <div class="sub-text">לתמיכה וחיזוק העסקים הקטנים בישראל</div>
+  </div>
+
+  <!-- Dynamic info box -->
+  <div class="info-section">
+    <!-- ── DYNAMIC: Profile image URL ── -->
+    <div class="info-image">
+      <img
+        id="profile-image"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Gatto_europeo4.jpg/800px-Gatto_europeo4.jpg"
+        alt="תמונת פרופיל"
+        onerror="this.src='https://placehold.co/155x180/c8ede3/0d4a38?text=תמונה'"
+      />
+    </div>
+    
+    <div class="info-text">
+      <!-- ── DYNAMIC FIELD 1: Name (bold, large) ── -->
+      <div class="name" id="field-name">שיר קדמוני ישראלי</div>
+
+      <!-- ── DYNAMIC FIELD 2 & 3: Role lines ── -->
+      <div class="role">
+        <!-- DYNAMIC FIELD 2 -->
+        <span id="field-role-line1">סמנכל״ית פיתוח עסקי ואסטרטגיה</span><br />
+        <!-- DYNAMIC FIELD 3 -->
+        <span id="field-role-line2">החברה המרכזית למשקעות</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logo bar (static) -->
+  <div class="logo-bar">
+    <img src="https://upload.wikimedia.org/wikipedia/he/thumb/8/8a/8200_Alumni_logo.svg/200px-8200_Alumni_logo.svg.png"
+         alt="8200 לוגו"
+         onerror="this.style.display='none'" />
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Israel_Scouts_emblem.svg/200px-Israel_Scouts_emblem.svg.png"
+         alt="לוגו שני"
+         onerror="this.style.display='none'" />
+  </div>
+</div>
+
+<!--
+  ╔══════════════════════════════════════════════╗
+  ║           HOW TO CUSTOMIZE                  ║
+  ╠══════════════════════════════════════════════╣
+  ║  IMAGE URL  →  change src in #profile-image ║
+  ║  FIELD 1    →  text inside #field-name      ║
+  ║  FIELD 2    →  text inside #field-role-line1║
+  ║  FIELD 3    →  text inside #field-role-line2║
+  ╚══════════════════════════════════════════════╝
+-->
+
+</body>
+</html>
